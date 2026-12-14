@@ -110,13 +110,16 @@ Every report downloads as **Word**, **PDF** or **Excel**, with your logo. The Wo
 
 ## Share a report
 
-Once a report is published, you can give a funder a read-only link.
+Once a report is published, you can give a funder a read-only link (`/r/<token>`).
 
-1. Choose **Create a read-only link**, then **Create link**.
-2. Copy the link and send it.
+1. Choose **Create a read-only link**.
+2. Choose when the link expires: **30 days**, **90 days** (default), **1 year**, or **No expiry**.
+3. Choose **Create link**, then copy the link and send it.
 
 ![The read-only link on a published report.](/images/report-share-link.webp)
 
-The link opens the published report with its Word, PDF and Excel downloads, and nothing else in your workspace. It does not show hidden indicators, internal reasons or risks not shared with the funder. The link does not expire. Choose **Switch the link off** to stop it; deleting a report also ends its link.
+The link opens the published report with its Word, PDF and Excel downloads, and nothing else in your workspace. It does not show hidden indicators, internal reasons or risks not shared with the funder. Every open of the shared link is recorded in the workspace's access log.
+
+You can **change or extend the expiry date** at any time, or **revoke the link immediately** (revoked links return `404` and expired links return `410 Gone`). Deleting a report also ends its link.
 
 ![A shared report as the funder sees it.](/images/public-report.webp)

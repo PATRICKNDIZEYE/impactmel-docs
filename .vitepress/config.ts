@@ -53,6 +53,12 @@ const connect = [
   { text: 'Administration', link: '/manual/administration' },
 ]
 
+const api = [
+  { text: 'Overview', link: '/api/' },
+  { text: 'Authentication and keys', link: '/api/authentication' },
+  { text: 'Endpoints', link: '/api/endpoints' },
+]
+
 const reference = [
   { text: 'Security and data', link: '/security' },
   { text: 'Plans', link: '/plans' },
@@ -69,6 +75,7 @@ export const sidebar = [
   { text: 'Check', items: assure },
   { text: 'Report and share', items: report },
   { text: 'Connect and administer', items: connect },
+  { text: 'API Reference', items: api },
   { text: 'Reference', items: reference },
 ]
 
@@ -100,6 +107,7 @@ export default defineConfig({
     nav: [
       { text: 'Get started', link: '/getting-started/sign-up' },
       { text: 'User manual', link: '/manual/' },
+      { text: 'API', link: '/api/' },
       { text: 'Roles', link: '/roles/' },
       { text: 'Release notes', link: '/release-notes' },
       { text: 'Videos', link: '/videos/' },

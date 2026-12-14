@@ -22,7 +22,6 @@ Funders have their own workspace with separate roles. See [Viewer and funder](/r
 - **Several roles.** A person can hold several roles. Their access is everything those roles allow together. Their home page follows the role chosen as **Opens on**, and they can change it with **Work as** in the user menu.
 - **No self-promotion.** Only owners can make someone an owner or Organisation admin. Anyone else who manages people can only give access they already have, never to themselves.
 - **Assigned projects.** Field officers and other roles limited to their projects see only the projects they are assigned to. Someone with no project assignment sees an empty portfolio.
-- **Individual plan.** On the Individual plan, the one person holds every role and approves their own work.
 
 ## Changing what a role can do
 

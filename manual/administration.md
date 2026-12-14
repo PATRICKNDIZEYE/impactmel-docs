@@ -56,7 +56,10 @@ Open **Sign-in and security** from the sidebar or the user menu.
 
 ![Sign-in and security.](/images/security-settings.webp)
 
-It shows which sign-in methods your workspace offers (email and password, Google, Microsoft), and lets you change your password.
+- **Sign-in methods.** Shows which sign-in methods your workspace supports: email and password, **Google**, and **Microsoft** (Entra ID / work account). SAML and generic OIDC are not implemented.
+- **Require SSO** (Organisation admins). Enforces sign-in with Google or Microsoft and disables password sign-in for everyone in the workspace.
+- **Two-factor authentication (2FA).** Uses a TOTP authenticator app plus one-time backup recovery codes for password-based logins. Members can turn on 2FA for their own account here, and organisation admins can require 2FA across the organisation.
+- **Password.** Change your password when password sign-in is enabled.
 
 ## Plans and billing
 
@@ -65,7 +68,7 @@ Open **Plans and billing**.
 ![Plans and billing.](/images/billing.webp)
 
 - **Current plan** shows your plan, and its status (Invoice requested, Active, Payment overdue, Cancelled, or Paid by your funder).
-- **Change plan** or **Choose a plan** to move between Individual, Standard and Custom.
+- **Change plan** or **Choose a plan** to move between **Standard** and **Custom**.
 - **Pay by card** opens checkout with Polar, which emails receipts. **Request an invoice** asks for an invoice instead.
 
 Prices are on the [pricing page](https://www.impactmel.com/pricing). See [Plans](/plans).

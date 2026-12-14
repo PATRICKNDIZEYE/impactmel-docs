@@ -1,38 +1,52 @@
 # Security and data
 
-<p class="lead">This page summarises the controls in place today, as published in the ImpactMEL trust centre. For the full detail, and for questions from your IT reviewer, see the <a href="https://www.impactmel.com/trust/security-overview">security overview</a> and <a href="https://www.impactmel.com/trust/hosting-and-residency">hosting and residency</a> pages.</p>
+<p class="lead">This page summarises the security controls, hosting isolation and data handling in ImpactMEL today. For subprocessor details and questions from your IT reviewer, see the <a href="https://www.impactmel.com/trust/security-overview">security overview</a>, <a href="https://www.impactmel.com/trust/hosting-and-residency">hosting and residency</a>, and <a href="https://www.impactmel.com/legal/subprocessors">subprocessors</a> pages.</p>
 
 ## Certification
 
-ImpactMEL is not yet certified against SOC 2 or ISO 27001. The controls below are in place today, and each can be shown in a session with your IT reviewer present.
+ImpactMEL is not yet certified against SOC 2 or ISO 27001. Every control listed below is in place in the shipped system today and can be demonstrated in a session with your IT reviewer present.
 
-## Controls in place
+## Tenant and infrastructure isolation
 
-- **Separation.** Each organisation has its own address and sign-in, and every request is limited to its own data. Contracted and self-hosted organisations run in a dedicated instance with their own database, storage and backups.
-- **HTTPS everywhere.**
-- **Backups.** Automated backups, with an off-site copy.
-- **Server access** by SSH key only, never passwords.
-- **Sign-in.** Email and password with address verification, optional Google sign-in, and rate limiting on sign-in attempts. External collaborators are invited as users, so every action has a person behind it.
-- **Role-based access** built from permission sets, with viewers narrowed to the projects they are assigned. See [Roles](/roles/).
-- **Audit trail.** Each audit event records who acted, on what, the action, and the full state before and after the change. Access logs record views as well as edits.
-- **Sharing that can be withdrawn.** Read-only links can be revoked, and dashboard links expire. See [Sharing dashboards](/manual/sharing-dashboards) and [Reports](/manual/reports#share-a-report).
-- **Published reports carry a payload hash**, so a figure quoted to a donor can be reproduced exactly as it stood on the day it was published.
+How your workspace is isolated depends on your plan:
 
-## Your data
+- **Standard (Managed Cloud).** Runs on ImpactMEL's shared managed cloud environment hosted on **Contabo GmbH (Germany, EU)** with strict application-level tenant scoping. Every workspace has its own `<slug>.impactmel.com` address, host-only session cookies, and per-request organisation ownership checks, sharing the underlying PostgreSQL database and private file storage volume with logical tenant separation.
+- **Custom (Managed Dedicated).** Runs in a **dedicated, isolated instance** managed by ImpactMEL — its own application containers, separate PostgreSQL database, separate private file storage volume, separate encryption and signing secrets, and separate backups. Hosted on Contabo GmbH in Germany (EU), or on a client-specified dedicated host where contracted.
+- **Organisation-Hosted (Self-Hosted).** Runs entirely on your organisation's own Linux server and infrastructure via Docker Compose (on-premise or in your own AWS, Azure, or GCP environment). ImpactMEL never hosts or touches the data.
 
-- **Ownership.** Your organisation owns its data, in the managed cloud and on your own infrastructure alike.
-- **Export.** Your data can be exported at any time. Export is a permission that can be granted separately from viewing.
-- **GDPR.** ImpactMEL is GDPR compliant and has an appointed Data Protection Officer. Write to [inquiries@impactmel.com](mailto:inquiries@impactmel.com) to reach them.
+## Encryption and file storage
 
-## Where your data sits
+- **In transit.** Every page, API call, and connector request uses **TLS 1.2 / 1.3** (Let's Encrypt certificates with HSTS).
+- **Secrets and credentials.** Stored integration credentials (DHIS2 passwords and KoboToolbox tokens) and TOTP 2FA secrets are protected with application-level **AES-256-GCM** encryption. Passwords and verification codes are hashed with **bcrypt**; API keys and one-time 2FA recovery codes are hashed with **SHA-256**. Note: ImpactMEL does not claim full-disk or PostgreSQL TDE encryption at rest on managed cells where it is not enabled.
+- **Private client files vs public branding.** Private client files — evidence attachments, uploaded documents, field photos, and budget imports — are stored on the workspace's private local storage volume behind authenticated role-based access checks. They are **never** stored on Cloudinary. Cloudinary is used strictly for public branding assets (organisation logos, instance marks, and user profile avatars).
 
-ImpactMEL runs in two ways:
+## Sign-in and authentication
 
-- **Managed cloud.** We run the infrastructure and apply updates. Each organisation runs in its own isolated instance, served over HTTPS, with automated backups and an off-site copy.
-- **On your own servers.** The application runs inside your own infrastructure and the database never leaves it. Use this where residency is written into your funding agreement or national policy.
+- **Email and password** with email address verification and rate limiting on sign-in attempts per IP address and per account.
+- **Google and Microsoft sign-in.** Optional sign-in with **Google** or **Microsoft** (Entra ID / work account). SAML and generic OIDC are not implemented.
+- **Require SSO.** Organisation admins can turn on **Require SSO** to disable password sign-in so every member signs in with Google or Microsoft.
+- **Two-factor authentication (2FA).** TOTP authenticator app plus one-time backup recovery codes for password-based logins. Users can enable 2FA individually, or an organisation admin can require 2FA across the organisation.
+- **Invitations, not shared accounts.** External collaborators join through organisation invitations so every action has a named person behind it.
 
-The application, roles, audit trail and sign-in controls are the same in both. See [hosting and residency](https://www.impactmel.com/trust/hosting-and-residency).
+## Access control, audit trail and sharing
+
+- **Role-based access.** Seven built-in roles built from editable permission sets, plus custom roles. Viewers, field officers, and programme managers are narrowed to the projects they are assigned. See [Roles](/roles/).
+- **Audit trail and access logs.** Each audit event records who acted, on what, the action, and the full state before and after the change. Access logs record views, shared link opens, and API requests.
+- **Expiring, revocable share links.** Read-only links for published reports (`/r/<token>`) and dashboards (`/s/<token>`) carry a configurable expiry (**30 days**, **90 days** default, **1 year**, or **no expiry**). Expiry dates can be changed or extended at any time, links can be revoked immediately (`410 Gone` when expired, `404` when revoked), and every open is logged in the workspace's access log. See [Sharing dashboards](/manual/sharing-dashboards) and [Reports](/manual/reports#share-a-report).
+- **Published report snapshots.** Every published report records a SHA-256 payload hash, so a figure quoted to a donor can be reproduced exactly as it stood on the day it was published.
+- **Read-only API.** Programmatic access uses SHA-256 hashed API keys scoped strictly to the workspace, returning approved figures only, rate-limited per key and recorded in the access and activity logs. See [API Reference](/api/).
+
+## Backups and operations
+
+- **Automated backups** with an off-site copy kept outside the primary hosting provider.
+- **Key-only server access.** Infrastructure access uses SSH keys only, never passwords.
+
+## Your data and GDPR
+
+- **Ownership and export.** Your organisation owns its data in managed cloud and self-hosted deployments alike, and can export reports (Word, PDF, Excel), CSV lists, and approved figures via the API at any time. Export is a separate role permission from viewing for signed-in users.
+- **Participant data erasure.** To handle right-to-erasure requests without breaking programme totals, organisation admins can permanently **Erase / Anonymise** a participant who has attendance records. Personal identifiers (name, phone, email, national ID, date of birth, address/location, household member details, and attendance notes) are irreversibly stripped while aggregate attendance records and indicator counts remain intact for audit integrity, and the erasure is recorded in the audit trail without retaining erased PII. See [Participants and registers](/manual/participants#a-participants-record).
+- **GDPR contact.** ImpactMEL is GDPR compliant. Write to [inquiries@impactmel.com](mailto:inquiries@impactmel.com) for data protection questions or requests.
 
 ## AI and your data
 
-AI features work from your workspace's own data and are optional. An administrator can switch them off. See [AI features](/manual/ai).
+AI features work from your workspace's own data, are powered by Anthropic's Claude only when enabled, and are optional. An organisation administrator can switch AI off for the workspace at any time. See [AI features](/manual/ai).

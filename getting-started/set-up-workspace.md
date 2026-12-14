@@ -20,7 +20,7 @@ Choose your **reporting frequency** (monthly, quarterly, every six months or yea
 
 ## Invite your team
 
-Add colleagues by email and choose the access each one gets: Admin, Director, M&E officer, Programme manager, Finance officer, Field officer or Viewer. Choose **Add another** for more rows, then **Send invites and finish**. Individual plans do not have this step.
+Add colleagues by email and choose the access each one gets: Admin, Director, M&E officer, Programme manager, Finance officer, Field officer or Viewer. Choose **Add another** for more rows, then **Send invites and finish**.
 
 ## After set-up
 

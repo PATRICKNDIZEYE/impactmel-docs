@@ -17,14 +17,14 @@ If you are signed in when you send, ImpactMEL records who sent it. Responses fro
 
 ### What happens without a connection
 
-ImpactMEL forms work in the phone's browser. There is no app to install. Be clear with field teams about what this means:
+ImpactMEL field forms work offline in the browser using a **Service Worker** and **IndexedDB** — there is no separate app to install:
 
-- **Opening a form needs a connection.** The page cannot be opened, or installed, offline.
-- **Once open, answers are kept on the phone.** They are saved in the browser as you type. If the page is closed and reopened on the same phone and browser, ImpactMEL offers the answers you started.
-- **Sending waits for a connection.** If there is no connection when you choose **Send response**, the page says **Waiting for a connection… Keep this page open.** It tries again every 20 seconds and as soon as the phone reconnects. A response is never sent twice.
-- **Limits.** One unsent response per form per phone. A photo chosen while offline is held only until the page is closed. Clearing the browser's data removes saved answers.
+- **Cached forms open without signal.** Forms you have opened, along with their validation rules and lookup options, are cached on the device so field teams can open and complete them offline.
+- **Multiple queued responses per form.** You can complete and queue multiple responses for the same form while offline. Each queued response shows its visible sync status: **Pending sync**, **Syncing**, **Synced**, or **Error**.
+- **Photos, voice notes and attachments persist offline.** Media and file attachments are stored as blobs in IndexedDB across page refreshes and tab closes, and are cleared locally only after the server confirms receipt.
+- **Automatic and manual sync.** Queued responses sync automatically when the connection returns, and you can also choose **Sync now** manually at any time.
 
-For long trips without coverage, use a tool built for offline collection, such as KoboToolbox, and bring the submissions in through the [KoboToolbox integration](/manual/integrations#kobotoolbox).
+If your field teams already collect data in KoboToolbox, you can also bring those submissions in through the [KoboToolbox integration](/manual/integrations#kobotoolbox).
 
 ## Enter a figure
 

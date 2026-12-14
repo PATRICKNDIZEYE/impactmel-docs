@@ -43,7 +43,7 @@ Yes. Choose **Switch to classic interface** in the user menu. You can switch bac
 ## Field collection
 
 ### Do forms work offline?
-Partly. Opening a form needs a connection. Once it is open, answers are kept on the phone and sending waits until the connection returns. See [what happens without a connection](/manual/collecting-data#what-happens-without-a-connection).
+Yes. Field forms cache via a Service Worker and IndexedDB so cached forms, validation rules, and lookup options open without signal. Multiple responses per form queue locally with visible sync status (**Pending sync**, **Syncing**, **Synced**, **Error**), photos, voice notes, and attachments persist across refreshes and tab closes, and responses auto-sync on reconnect or via **Sync now**. See [what happens without a connection](/manual/collecting-data#what-happens-without-a-connection).
 
 ### Do partners need an account to send data?
 No. Share a form's public link. Anyone with the link can fill it in, and responses still go through review.
@@ -60,7 +60,7 @@ No. Reports are built from approved figures. To change a figure, correct it thro
 It is a SHA-256 hash of the report's figures, layout and text at publication. If anything changed, the fingerprint would change. See [Publish a report](/manual/reports#publish-a-report).
 
 ### Can a funder see our reports without an account?
-Yes. Publish the report and create a read-only link. Dashboards can also be shared by link. See [Reports](/manual/reports#share-a-report) and [Sharing dashboards](/manual/sharing-dashboards).
+Yes. Publish the report and create a read-only link with a configurable expiry (30 days, 90 days default, 1 year, or no expiry), changeable or revocable at any time. Dashboards can also be shared by link. See [Reports](/manual/reports#share-a-report) and [Sharing dashboards](/manual/sharing-dashboards).
 
 ## Data and security
 

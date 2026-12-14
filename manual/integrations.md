@@ -56,3 +56,11 @@ Choose **Import a spreadsheet** on the Integrations page, or **Import figures** 
 **Send the imported figures for review** is ticked by default, so the figures go to the review queue. Untick it to keep them as drafts. Either way, they count only once approved. Past imports are listed under **Spreadsheet imports**.
 
 Participants and spending have their own imports. See [Participants](/manual/participants#import-participants) and [Budgets](/manual/budgets#record-spending).
+
+## Read-only REST API
+
+Every active **Standard**, **Custom**, and **Organisation-Hosted** workspace includes a read-only REST API (`/api/v1`) for pulling projects, indicators, reporting periods, and approved results into Power BI, data warehouses, or reporting scripts. (Funder-only workspaces do not have API access.)
+
+Owners and organisation administrators create and revoke API keys under **Settings → Integrations → API keys** (up to 10 active keys per workspace). Each key is scoped strictly to your organisation, returns approved figures only, and is rate-limited to 60 requests per minute.
+
+See the full [API Reference](/api/) for authentication, key rotation, endpoints, query parameters, and response schemas.

@@ -10,7 +10,6 @@ It holds your results framework, indicators and targets, collects figures from t
 - **Government programmes and agencies** that need a clear approval trail. ImpactMEL can also run on your own servers.
 - **Consortiums** where partners report into one framework.
 - **Funders** who want consistent results from the organisations they fund.
-- **Individual M&E consultants and officers** who report on their own work.
 
 ## Key ideas
 

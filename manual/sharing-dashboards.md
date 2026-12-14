@@ -7,18 +7,19 @@
 ## Create a link
 
 1. Open the dashboard and choose **Share**.
-2. Under **Link stops working after**, choose 30 days, 90 days, 1 year or Never. The default is 90 days.
-3. Choose **Create link**. The link is copied, ready to send.
+2. Optionally add a recipient **label** so your team knows who the link was created for.
+3. Under **Link stops working after**, choose **30 days**, **90 days** (default), **1 year**, or **No expiry**.
+4. Choose **Create link**. The link (`/s/<token>`) is copied, ready to send.
 
 ![Sharing a dashboard: choose when the link expires.](/images/dashboard-share.webp)
 
-The Share panel lists each active link with who made it, when, when it expires and how many times it has been viewed.
+The Share panel lists each active link with its label, who made it, when it was created, when it expires, and how many times it has been viewed. Every open is recorded in the workspace's access log. You can change or extend a link's expiry date at any time.
 
 ![An active dashboard link.](/images/dashboard-share-link.webp)
 
 ## Turn a link off
 
-Choose **Turn off** beside the link and confirm. It stops working for everyone at once.
+Choose **Turn off** beside the link and confirm to revoke it immediately. Revoked links return `404` and expired links return `410 Gone`.
 
 ## What the public sees
 

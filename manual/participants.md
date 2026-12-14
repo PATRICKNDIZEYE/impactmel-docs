@@ -22,7 +22,8 @@ Open a person to see their details, the activities they are registered for and w
 
 - **Register for an activity** and record attendance as Attended, Absent or Registered;
 - add or remove household members;
-- **Edit details**, or **Delete record**. A person with attendance cannot be deleted.
+- **Edit details**, or **Delete record** (a participant with attendance records cannot be deleted directly);
+- **Erase / Anonymise** (Organisation admins only): for a participant who has attendance records, permanently and irreversibly removes all personal identifiers — name, phone, email, national ID, date of birth, address/location, household member details, and attendance notes — while keeping aggregate attendance records and indicator counts intact for audit integrity. The erasure is recorded in the audit trail without retaining the erased personal data.
 
 ## Import participants
 
