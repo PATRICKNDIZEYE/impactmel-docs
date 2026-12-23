@@ -1,125 +1,113 @@
 WEBVTT
 
 1
-00:00:02.450 --> 00:00:05.530
-Meridian's community health promoters in Kilifi
+00:00:02.450 --> 00:00:06.803
+The health promoters in Kilifi record their home visits in KoboToolbox.
 
 2
-00:00:05.530 --> 00:00:08.152
-record their home visits in KoboToolbox.
+00:00:06.803 --> 00:00:11.034
+They can keep doing that, and the visits still reach your indicators.
 
 3
-00:00:08.152 --> 00:00:13.263
-Helena wants those visits in ImpactMEL, where they can be checked and counted.
+00:00:11.478 --> 00:00:14.765
+Under Integrations you connect Kobo or DHIS2.
 
 4
-00:00:13.700 --> 00:00:17.081
-Integrations connects to KoboToolbox and DHIS2.
+00:00:14.765 --> 00:00:19.001
+What comes in is a draft for review, never a final figure.
 
 5
-00:00:17.081 --> 00:00:22.476
-Anything brought in arrives as a draft for review, never as a final figure.
+00:00:19.432 --> 00:00:22.301
+Add a KoboToolbox connector, give it a name,
 
 6
-00:00:22.893 --> 00:00:25.794
-She adds a KoboToolbox connector, names it,
+00:00:22.301 --> 00:00:25.105
+and pick the project its figures belong to.
 
 7
-00:00:25.794 --> 00:00:29.236
-and picks the Kilifi project its figures belong to.
+00:00:28.257 --> 00:00:32.596
+Then your Kobo server, and the token from your Kobo account settings.
 
 8
-00:00:31.129 --> 00:00:35.923
-Then the Kobo server, and the API token from her Kobo account settings.
+00:00:32.596 --> 00:00:34.798
+It is hidden, and stored encrypted.
 
 9
-00:00:35.923 --> 00:00:40.311
-The token is kept hidden here, and ImpactMEL stores it encrypted.
+00:00:35.246 --> 00:00:37.267
+Save it, and test the connection.
 
 10
-00:00:40.728 --> 00:00:43.699
-She saves the connector, and tests the connection.
+00:00:41.177 --> 00:00:43.751
+The forms in your Kobo account are listed.
 
 11
-00:00:46.630 --> 00:00:49.174
-The forms in her Kobo account are listed.
+00:00:43.751 --> 00:00:45.100
+Pick Household visits.
 
 12
-00:00:49.174 --> 00:00:50.849
-She picks Household visits.
+00:00:45.508 --> 00:00:50.706
+You can also copy the form itself into ImpactMEL, if you want to collect here later.
 
 13
-00:00:52.188 --> 00:00:55.415
-She can also copy the form itself into ImpactMEL,
+00:00:51.158 --> 00:00:52.421
+Now say what counts.
 
 14
-00:00:55.415 --> 00:00:58.576
-so the questions live alongside her other forms.
+00:00:52.421 --> 00:00:56.651
+Households reached adds up into the indicator for household visits.
 
 15
-00:00:59.008 --> 00:00:59.989
-Now the mapping.
-
-16
-00:00:59.989 --> 00:01:02.930
-The households reached question adds up into the
-
-17
-00:01:02.930 --> 00:01:06.669
-indicator for household visits by community health promoters.
-
-18
-00:01:07.112 --> 00:01:10.923
+00:00:59.614 --> 00:01:03.312
 The form also asks for the gender of the head of household.
 
-19
-00:01:10.923 --> 00:01:16.156
-She uses that as the breakdown, so every figure arrives split by female and male.
+16
+00:01:03.312 --> 00:01:07.512
+Match the answers, and the figure arrives split by female and male.
 
-20
-00:01:16.585 --> 00:01:19.446
+17
+00:01:07.951 --> 00:01:10.812
 The visit date decides the reporting period,
 
-21
-00:01:19.446 --> 00:01:23.216
+18
+00:01:10.812 --> 00:01:14.582
 so October visits land in the October to December quarter.
 
-22
-00:01:23.648 --> 00:01:24.833
-Everything is set.
+19
+00:01:15.026 --> 00:01:16.281
+That is the setup.
 
-23
-00:01:24.833 --> 00:01:26.675
-She imports the submissions.
+20
+00:01:16.281 --> 00:01:17.885
+Import the submissions.
 
-24
-00:01:27.091 --> 00:01:28.853
+21
+00:01:18.298 --> 00:01:20.033
 All seven visits were read.
 
+22
+00:01:20.033 --> 00:01:24.980
+Run it again tomorrow and only new ones come in, so nothing is counted twice.
+
+23
+00:01:25.402 --> 00:01:28.343
+In Review, the figure is waiting under Not sent.
+
+24
+00:01:28.343 --> 00:01:30.917
+It doesn't count toward the indicator yet.
+
 25
-00:01:28.853 --> 00:01:31.920
-They came in before, so nothing is added twice.
+00:01:31.363 --> 00:01:36.416
+Here it is: household visits in Kilifi for the October to December quarter,
 
 26
-00:01:33.897 --> 00:01:36.765
-In Review, the figures are waiting as drafts.
+00:01:36.416 --> 00:01:37.090
+from Kobo.
 
 27
-00:01:36.765 --> 00:01:39.315
-Nothing counts toward the indicator yet.
+00:01:37.521 --> 00:01:41.365
+From here it goes the way of every other figure: sent, checked,
 
 28
-00:01:39.718 --> 00:01:45.126
-Here is the household visits figure for Kilifi, for the October to December quarter,
-
-29
-00:01:45.126 --> 00:01:46.478
-brought in from Kobo.
-
-30
-00:01:46.899 --> 00:01:50.744
-From here it follows the same path as any other figure: sent,
-
-31
-00:01:50.744 --> 00:01:55.156
-checked against its evidence, and approved before it reaches a report.
+00:01:41.365 --> 00:01:43.805
+and approved before it reaches a report.
